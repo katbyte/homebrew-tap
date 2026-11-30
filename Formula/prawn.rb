@@ -5,18 +5,18 @@
 class Prawn < Formula
   desc "Triage a repository's pull requests: close checks, labels, and a review-flow explorer"
   homepage "https://github.com/katbyte/prawn"
-  url "https://github.com/katbyte/prawn/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "39ac9af4fa2cc11bbf0e77f867e76875fe69c0fba5e69219235ee167f745af70"
+  url "https://github.com/katbyte/prawn/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "a1c338cf04048319c7749f9cdf1b329a193337f58b24db12dd51ec3b2b8f95dc"
   license "GPL-3.0-only"
   head "https://github.com/katbyte/prawn.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.9.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.9.1 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.9.0", shell_output("#{bin}/prawn version")
+    assert_match "v0.9.1", shell_output("#{bin}/prawn version")
   end
 end
