@@ -5,18 +5,18 @@
 class TruenasExporter < Formula
   desc "What a TrueNAS says about itself as a Prometheus metrics page"
   homepage "https://github.com/katbyte/truenas-exporter"
-  url "https://github.com/katbyte/truenas-exporter/archive/refs/tags/v0.3.2.tar.gz"
-  sha256 "8615ad9db25ac9fabb4e0658a542ac791e0774e27611603f992f3b9c18fc9944"
-  license "GPL-3.0-only"
+  url "https://github.com/katbyte/truenas-exporter/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "a6fdecb5738d86bfbbfb8ebb661a2b7e6b20f5f52d16b7815feb7ed91b86e52e"
+  license "AGPL-3.0-only"
   head "https://github.com/katbyte/truenas-exporter.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.3.2 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.4.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.3.2", shell_output("#{bin}/truenas-exporter version")
+    assert_match "v0.4.0", shell_output("#{bin}/truenas-exporter version")
   end
 end
