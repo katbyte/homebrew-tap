@@ -5,10 +5,10 @@
 class SmartctlExporter < Formula
   desc "Disk health from smartctl for Prometheus, katbyte's build of smartctl_exporter"
   homepage "https://github.com/katbyte/smartctl_exporter"
-  url "https://github.com/katbyte/smartctl_exporter/archive/refs/tags/v0.15.0-kt.7.tar.gz"
+  url "https://github.com/katbyte/smartctl_exporter/archive/refs/tags/v0.15.0-kt.7.1.tar.gz"
   # set outright rather than left for Homebrew to guess from the tarball's name
-  version "0.15.0-kt.7"
-  sha256 "37b2af550cec8acebed38a29e6b297c5aeafa311aab9ce15417c2b9a4e1b3e2f"
+  version "0.15.0-kt.7.1"
+  sha256 "58faa6341f97ea3611c685d51c43feda6a532cc528010c7b0f1efb11805a1e21"
   license "Apache-2.0"
   head "https://github.com/katbyte/smartctl_exporter.git", branch: "master"
 
@@ -16,7 +16,7 @@ class SmartctlExporter < Formula
   depends_on "smartmontools"
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/prometheus/common/version.Version=0.15.0-kt.7 -X github.com/prometheus/common/version.Revision=homebrew -X github.com/prometheus/common/version.Branch=master -X github.com/prometheus/common/version.BuildUser=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/prometheus/common/version.Version=0.15.0-kt.7.1 -X github.com/prometheus/common/version.Revision=homebrew -X github.com/prometheus/common/version.Branch=master -X github.com/prometheus/common/version.BuildUser=homebrew")
   end
 
   # brew services start smartctl_exporter keeps it running. smartctl comes from the smartmontools formula, not /usr/sbin where the exporter looks by default
@@ -28,6 +28,6 @@ class SmartctlExporter < Formula
   end
 
   test do
-    assert_match "0.15.0-kt.7", shell_output("#{bin}/smartctl_exporter --version 2>&1")
+    assert_match "0.15.0-kt.7.1", shell_output("#{bin}/smartctl_exporter --version 2>&1")
   end
 end
