@@ -5,18 +5,18 @@
 class EsphomeMcp < Formula
   desc "MCP server and CLI for reading, checking and managing ESPHome"
   homepage "https://github.com/katbyte/esphome-mcp"
-  url "https://github.com/katbyte/esphome-mcp/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "5f56398ab34a6c5c38a4a769cd7c667ce2b55ab4ce5e04e0054696abb8e2daba"
+  url "https://github.com/katbyte/esphome-mcp/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "132acdea045cd0458f7131d4d95839bca165c9f05b37cc6011e01e461c04f5de"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/esphome-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.1.1 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.1.2 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.1.1", shell_output("#{bin}/esphome-mcp version")
+    assert_match "v0.1.2", shell_output("#{bin}/esphome-mcp version")
   end
 end
