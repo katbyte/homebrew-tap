@@ -5,8 +5,8 @@
 class EmbyBifBuilder < Formula
   desc "Gives Emby its preview pictures, cut from Jellyfin's thumbnails or built from the video"
   homepage "https://github.com/katbyte/emby-bif-builder"
-  url "https://github.com/katbyte/emby-bif-builder/archive/refs/tags/v0.3.2.tar.gz"
-  sha256 "7a5199983d99935dabd8043a34f575d762ca3ebb966208da507b579db278f680"
+  url "https://github.com/katbyte/emby-bif-builder/archive/refs/tags/v0.3.3.tar.gz"
+  sha256 "c6691a2dcd8f4173d1536815e2e532891a18be86d12c5bd299bb4231576a3cb6"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/emby-bif-builder.git", branch: "main"
 
@@ -14,10 +14,10 @@ class EmbyBifBuilder < Formula
 
   def install
     # the program is ebb, not the module's name
-    system "go", "build", *std_go_args(output: bin/"ebb", ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.3.2 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(output: bin/"ebb", ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.3.3 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.3.2", shell_output("#{bin}/ebb version")
+    assert_match "v0.3.3", shell_output("#{bin}/ebb version")
   end
 end
