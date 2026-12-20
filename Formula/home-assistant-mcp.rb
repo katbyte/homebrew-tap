@@ -5,18 +5,18 @@
 class HomeAssistantMcp < Formula
   desc "MCP server and CLI for reading, checking and managing Home Assistant"
   homepage "https://github.com/katbyte/home-assistant-mcp"
-  url "https://github.com/katbyte/home-assistant-mcp/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "3ceb2dfa9a190337858fff4020d4b5aa7842a09df447ff050bda056ec78f8bbc"
+  url "https://github.com/katbyte/home-assistant-mcp/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "ff8902b4008fc6479b51421f6383ec02ba034a9d0693f018572ae6f311156d18"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/home-assistant-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.2.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.3.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.2.0", shell_output("#{bin}/home-assistant-mcp version")
+    assert_match "v0.3.0", shell_output("#{bin}/home-assistant-mcp version")
   end
 end
