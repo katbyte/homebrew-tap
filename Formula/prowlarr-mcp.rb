@@ -5,18 +5,18 @@
 class ProwlarrMcp < Formula
   desc "MCP server and CLI for auditing and running a Prowlarr indexer manager"
   homepage "https://github.com/katbyte/prowlarr-mcp"
-  url "https://github.com/katbyte/prowlarr-mcp/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "b01ff8e386d4ae112461e7645ac66565d79bc80f2015a7261679ae44bbcaa203"
+  url "https://github.com/katbyte/prowlarr-mcp/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "75bf33bfe404aa5862cf1dc241947d131deb20cd9b27e9f6640585aadc830863"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/prowlarr-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.7.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.8.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.7.0", shell_output("#{bin}/prowlarr-mcp version")
+    assert_match "v0.8.0", shell_output("#{bin}/prowlarr-mcp version")
   end
 end
