@@ -5,18 +5,18 @@
 class RadarrMcp < Formula
   desc "MCP server and CLI for curating a Radarr film library"
   homepage "https://github.com/katbyte/radarr-mcp"
-  url "https://github.com/katbyte/radarr-mcp/archive/refs/tags/v0.5.2.tar.gz"
-  sha256 "d406365babaa7110959c2e71dd3989d267841b9ee8904843a0aaf64adc4286fa"
-  license "GPL-3.0-only"
+  url "https://github.com/katbyte/radarr-mcp/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "bd5770685c8563cb5dad2bf27a32633596384a5f7d81ba6b6b309d70f3e8cbe5"
+  license "AGPL-3.0-only"
   head "https://github.com/katbyte/radarr-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.5.2 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.6.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.5.2", shell_output("#{bin}/radarr-mcp version")
+    assert_match "v0.6.0", shell_output("#{bin}/radarr-mcp version")
   end
 end
