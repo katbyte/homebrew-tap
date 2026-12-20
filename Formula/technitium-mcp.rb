@@ -5,18 +5,18 @@
 class TechnitiumMcp < Formula
   desc "MCP server and CLI for running and auditing Technitium DNS servers"
   homepage "https://github.com/katbyte/technitium-mcp"
-  url "https://github.com/katbyte/technitium-mcp/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "0163d446469885516721e5f6f5cc5b0cec8527185093fc1d8aecb5d175c5383e"
+  url "https://github.com/katbyte/technitium-mcp/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "8779396279e03fb84f3a38a5dbee9074b59e7ddf47d50db6baaa52d36593f666"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/technitium-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.3.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.3.1 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.3.0", shell_output("#{bin}/technitium-mcp version")
+    assert_match "v0.3.1", shell_output("#{bin}/technitium-mcp version")
   end
 end
