@@ -5,18 +5,18 @@
 class TruenasMcp < Formula
   desc "MCP server and CLI for looking after a TrueNAS"
   homepage "https://github.com/katbyte/truenas-mcp"
-  url "https://github.com/katbyte/truenas-mcp/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "84f1ce20204e57d1d1a1a8521076b98fef1205abf4d58ba8c6f1ef572554402b"
+  url "https://github.com/katbyte/truenas-mcp/archive/refs/tags/v0.4.2.tar.gz"
+  sha256 "724f8fb2994305cdf7066f6678ef22b09ffeeb74fa3fb05a05abf5dcc12131ed"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/truenas-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.4.1 -X github.com/katbyte/go-kt/version.GitCommit=4cb4493")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.4.2 -X github.com/katbyte/go-kt/version.GitCommit=4953fc1")
   end
 
   test do
-    assert_match "v0.4.1 (commit 4cb4493)", shell_output("#{bin}/truenas-mcp version")
+    assert_match "v0.4.2 (commit 4953fc1)", shell_output("#{bin}/truenas-mcp version")
   end
 end
