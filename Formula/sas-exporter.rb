@@ -5,8 +5,8 @@
 class SasExporter < Formula
   desc "Health of a Linux machine's SAS cards, cables, backplanes and disks for Prometheus"
   homepage "https://github.com/katbyte/sas-exporter"
-  url "https://github.com/katbyte/sas-exporter/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "12fa2e8c65dff6363b516d8e384ffeb73618e95d95c20356214d44ce4ce2ac7f"
+  url "https://github.com/katbyte/sas-exporter/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "08c91877f0f3a9d8803f0965f9b1cd60c07c07e40553b7e9e9b792fc72e1f4df"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/sas-exporter.git", branch: "main"
 
@@ -15,10 +15,10 @@ class SasExporter < Formula
   depends_on :linux
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.4.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.5.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.4.0", shell_output("#{bin}/sas-exporter version")
+    assert_match "v0.5.0", shell_output("#{bin}/sas-exporter version")
   end
 end
