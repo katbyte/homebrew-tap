@@ -5,10 +5,10 @@
 class IpmiExporter < Formula
   desc "Server readings over IPMI for Prometheus, katbyte's build of ipmi_exporter"
   homepage "https://github.com/katbyte/ipmi_exporter"
-  url "https://github.com/katbyte/ipmi_exporter/archive/refs/tags/v1.10.1-kt.2.tar.gz"
+  url "https://github.com/katbyte/ipmi_exporter/archive/refs/tags/v1.10.1-kt.3.tar.gz"
   # set outright rather than left for Homebrew to guess from the tarball's name
-  version "1.10.1-kt.2"
-  sha256 "0ee8de2e9ffb844640ebebda82313d4895cb91c41624a1987a34714898808583"
+  version "1.10.1-kt.3"
+  sha256 "e9f71a39dbd0b64b58cf408858d070224d3e294d0a9d4374c5371ec450ebb92a"
   license "MIT"
   head "https://github.com/katbyte/ipmi_exporter.git", branch: "master"
 
@@ -16,7 +16,7 @@ class IpmiExporter < Formula
   depends_on "freeipmi"
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/prometheus/common/version.Version=1.10.1-kt.2 -X github.com/prometheus/common/version.Revision=homebrew -X github.com/prometheus/common/version.Branch=master -X github.com/prometheus/common/version.BuildUser=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/prometheus/common/version.Version=1.10.1-kt.3 -X github.com/prometheus/common/version.Revision=homebrew -X github.com/prometheus/common/version.Branch=master -X github.com/prometheus/common/version.BuildUser=homebrew")
     # the exporter won't start without its config file, so the service gets upstream's example for remote BMCs to edit. Homebrew keeps an edited copy
     (etc/"ipmi_exporter").install "ipmi_remote.yml" => "ipmi.yml"
   end
@@ -30,6 +30,6 @@ class IpmiExporter < Formula
   end
 
   test do
-    assert_match "1.10.1-kt.2", shell_output("#{bin}/ipmi_exporter --version 2>&1")
+    assert_match "1.10.1-kt.3", shell_output("#{bin}/ipmi_exporter --version 2>&1")
   end
 end
