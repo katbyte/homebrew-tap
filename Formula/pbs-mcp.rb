@@ -5,18 +5,18 @@
 class PbsMcp < Formula
   desc "MCP server and CLI for looking after a Proxmox Backup Server"
   homepage "https://github.com/katbyte/pbs-mcp"
-  url "https://github.com/katbyte/pbs-mcp/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "51b4f807e9ac3d7c67610bdceb024f003ff46cbce5d7bdc11ffed70d67daea9e"
+  url "https://github.com/katbyte/pbs-mcp/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "26a34d3bfcf55da325e3302ccc93865470e8c02d770e0c05be39c793a91def28"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/pbs-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.1.0 -X github.com/katbyte/go-kt/version.GitCommit=f361c44")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.2.0 -X github.com/katbyte/go-kt/version.GitCommit=6971e57")
   end
 
   test do
-    assert_match "v0.1.0 (commit f361c44)", shell_output("#{bin}/pbs-mcp version")
+    assert_match "v0.2.0 (commit 6971e57)", shell_output("#{bin}/pbs-mcp version")
   end
 end
