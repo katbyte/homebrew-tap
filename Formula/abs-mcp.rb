@@ -5,18 +5,18 @@
 class AbsMcp < Formula
   desc "MCP server and CLI for curating an Audiobookshelf library"
   homepage "https://github.com/katbyte/abs-mcp"
-  url "https://github.com/katbyte/abs-mcp/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "41a6c6fcdd8e3dcc579db50498a5e188f5f1e1ecab1bfdc4d9f9c51a9c4c34a4"
+  url "https://github.com/katbyte/abs-mcp/archive/refs/tags/v0.9.2.tar.gz"
+  sha256 "bdf5f43fc1a91e650af0df505dfba919b2ebd8af5eacf578a71cff279621ced1"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/abs-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.9.1 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.9.2 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.9.1", shell_output("#{bin}/abs-mcp version")
+    assert_match "v0.9.2", shell_output("#{bin}/abs-mcp version")
   end
 end
