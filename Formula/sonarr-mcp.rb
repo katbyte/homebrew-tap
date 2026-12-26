@@ -5,18 +5,18 @@
 class SonarrMcp < Formula
   desc "MCP server and CLI for running and auditing a Sonarr TV library"
   homepage "https://github.com/katbyte/sonarr-mcp"
-  url "https://github.com/katbyte/sonarr-mcp/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "76b2317703cfa0892f00abd23015a433be4483011ab804f4e4591ddb5fd38b06"
+  url "https://github.com/katbyte/sonarr-mcp/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "5489bd3cd76ebc285e2c60381820cda3b3b6d8cd6576012c75e3143289ed28d3"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/sonarr-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.5.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.6.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.5.0", shell_output("#{bin}/sonarr-mcp version")
+    assert_match "v0.6.0", shell_output("#{bin}/sonarr-mcp version")
   end
 end
