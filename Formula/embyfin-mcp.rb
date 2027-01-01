@@ -5,18 +5,18 @@
 class EmbyfinMcp < Formula
   desc "MCP server and CLI for curating Emby and Jellyfin media libraries"
   homepage "https://github.com/katbyte/embyfin-mcp"
-  url "https://github.com/katbyte/embyfin-mcp/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "639fee2a69a51e615032b63d61c65899302415a688539f3ff0ae8658fe543b81"
+  url "https://github.com/katbyte/embyfin-mcp/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "a656567701ea2ac8c4e8acbf13658796340443e3320c149a811c5d3f7ea76804"
   license "AGPL-3.0-only"
   head "https://github.com/katbyte/embyfin-mcp.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.15.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/katbyte/go-kt/version.Version=v0.16.0 -X github.com/katbyte/go-kt/version.GitCommit=homebrew")
   end
 
   test do
-    assert_match "v0.15.0", shell_output("#{bin}/embyfin-mcp version")
+    assert_match "v0.16.0", shell_output("#{bin}/embyfin-mcp version")
   end
 end
